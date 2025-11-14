@@ -1,0 +1,90 @@
+/* ============================
+   RE-ORDENAR TEXTO, FOTO Y BOTONES
+   ============================ */
+
+/* Hacer que el contenido del hero quede a dos columnas */
+.hero-simple .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+/* Columna izquierda (texto y botones) */
+.hero-simple .col-md-6:first-child {
+  order: 1;
+  text-align: left;
+}
+
+/* Columna derecha (foto) */
+.hero-simple .col-md-6:last-child {
+  order: 2;
+  display: flex;
+  justify-content: center;
+}
+
+/* ============================
+   MISMO TAMAÑO PARA TODAS LAS FOTOS
+   ============================ */
+
+.profile-img-simple,
+.profile-img-about {
+  width: 180px !important;
+  height: 180px !important;
+  object-fit: cover !important;
+  border-radius: 20px !important; /* Si quieres redondo cambia a 50% */
+  border: 4px solid rgba(235, 15, 231, 0.8);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+/* Centrar la foto en sobre mí */
+.sobre-mi-simple .profile-img-about {
+  margin: 0 auto;
+}
+
+
+/* Botones alineados a la izquierda */
+.hero-simple .social-buttons {
+  justify-content: flex-start;
+  margin-top: 25px;
+}
+
+/* Botones estilo landing */
+.hero-simple .social-buttons .btn {
+  min-width: 140px;
+  padding: 12px 20px;
+  font-size: 1rem;
+  border-radius: 8px;
+}
+
+/* Iconos más alineados */
+.hero-simple .social-buttons .btn i {
+  margin-right: 8px;
+  font-size: 1.2rem;
+}
+
+/* ============================
+   RESPONSIVE (CELULAR)
+   ============================ */
+@media (max-width: 768px) {
+
+  /* Foto abajo en celular */
+  .hero-simple .col-md-6:first-child {
+    order: 1;
+    text-align: center;
+  }
+
+  .hero-simple .col-md-6:last-child {
+    order: 2;
+  }
+
+  .hero-simple .social-buttons {
+    justify-content: center;
+  }
+
+  .profile-img-simple {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%; /* redondo en móvil para mejor look */
+  }
+}
